@@ -33,14 +33,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "products/nc-authd/authd_core.h"
-#include "products/nc-gateway/gateway_core.h"
-#include "products/nc-searchd/searchd_core.h"
-#include "products/nc-ledgerd/ledgerd_core.h"
-#include "products/nc-kv/kv_server.h"
-#include "products/nc-mq/mq_broker.h"
-#include "products/nc-telemetryd/telemetryd_core.h"
-#include "products/nc-telemetryd/promql_alert.h"
+#include "nc-authd/authd_core.h"
+#include "nc-gateway/gateway_core.h"
+#include "nc-searchd/searchd_core.h"
+#include "nc-ledgerd/ledgerd_core.h"
+#include "nc-kv/kv_server.h"
+#include "nc-mq/mq_broker.h"
+#include "nc-telemetryd/telemetryd_core.h"
+#include "nc-telemetryd/promql_alert.h"
 
 static int g_checks_passed = 0;
 static int g_checks_failed = 0;
@@ -107,7 +107,7 @@ int main(void) {
     const int64_t base_ms = base_sec * 1000LL;
     const char *tenant_id = "tenant-a";
     const char *user_id = "usr-somchai";
-    const char *user_email = "somchai@benthica.dev";
+    const char *user_email = "somchai@nc.local";
     const char *issuer = "https://auth.nc.local";
     const char *audience = "https://api.nc.local";
     const char *order_id = "ord-w10-97";
