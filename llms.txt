@@ -1,0 +1,19 @@
+# ncp-products
+
+> Legacy ISO C99 turnkey daemons extracted from `nomancry/products`.
+
+## Daemons
+
+- `nc-authd`: identity provider daemon with WebAuthn passkeys.
+- `nc-gateway`: legacy C99 API gateway (distinct from pure-NC `ncp-gateway`).
+- `nc-kv`: durable LSM-KV storage and RESP3 cache server.
+- `nc-ledgerd`: double-entry ledger and webhook engine.
+- `nc-mq`: multi-protocol edge message broker (MQTT, NATS, AMQP, Kafka).
+- `nc-searchd`: hybrid BM25 full-text and geospatial search engine.
+- `nc-telemetryd`: Gorilla time-series and observability collector with PromQL alerting.
+
+## Links
+
+- README: https://github.com/nomancry-inprod/ncp-products/blob/main/README.md
+- Compiler and runtime headers: https://github.com/nomancry-inprod/nomancry
+- Ecosystem portal: https://github.com/nomancry-inprod/.github

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  c99-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout nomancry v4.4.0 runtime headers
+        uses: actions/checkout@v4
+        with:
+          repository: nomancry-inprod/nomancry
+          ref: v4.4.0
+          path: .nomancry
+          sparse-checkout: runtime
+          persist-credentials: false
+
+      - name: Build and run all 7 daemon tests, binaries, and fullstack E2E
+        run: |
+          set -euo pipefail
+          INC="-I . -I .nomancry/runtime"
+          CFLAGS="-std=c99 -O2 -Wall -Wextra -Werror"
+
+          gcc $CFLAGS $INC nc-authd/test_authd.c -o /tmp/test_authd && /tmp/test_authd
+          gcc $CFLAGS $INC nc-authd/main.c -o /tmp/nc-authd
+
+          gcc $CFLAGS $INC nc-gateway/test_gateway_e2e.c -lpthread -o /tmp/test_gateway_e2e && /tmp/test_gateway_e2e
+          gcc $CFLAGS $INC nc-gateway/main.c -o /tmp/nc-gateway
+
+          gcc $CFLAGS $INC nc-kv/test_kv_product.c -o /tmp/test_kv_product && /tmp/test_kv_product
+          gcc $CFLAGS $INC nc-kv/main.c -o /tmp/nc-kv
+
+          gcc $CFLAGS $INC nc-ledgerd/test_ledgerd.c -lpthread -o /tmp/test_ledgerd && /tmp/test_ledgerd
+          gcc $CFLAGS $INC nc-ledgerd/main.c -lpthread -o /tmp/nc-ledgerd
+
+          gcc $CFLAGS $INC nc-mq/test_mq.c -o /tmp/test_mq && /tmp/test_mq
+          gcc $CFLAGS $INC nc-mq/main.c -o /tmp/nc-mq
+
+          gcc $CFLAGS $INC nc-searchd/test_searchd.c -o /tmp/test_searchd && /tmp/test_searchd
+          gcc $CFLAGS $INC nc-searchd/main.c -o /tmp/nc-searchd
+
+          gcc $CFLAGS $INC nc-telemetryd/test_telemetryd.c -lm -o /tmp/test_telemetryd && /tmp/test_telemetryd
+          gcc $CFLAGS $INC nc-telemetryd/main.c -o /tmp/nc-telemetryd
+
+          gcc $CFLAGS $INC test_fullstack_products_e2e.c -o /tmp/test_fullstack_products_e2e && /tmp/test_fullstack_products_e2e
