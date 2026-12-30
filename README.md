@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.jpg" alt="ncp-products" width="220" />
+</p>
+
 # ncp-products
 
 Turnkey daemons extracted from `nomancry/products`.
