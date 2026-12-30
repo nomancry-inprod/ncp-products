@@ -22,4 +22,4 @@ Note on naming boundary: these 7 `nc-*` daemons are C99 binaries compiled agains
 
 ## Building and Testing
 
-Compile and run against `nomancry` `v4.4.0` `runtime/` headers with `-std=c99 -O2 -Wall -Wextra -Werror`. Link flags: `nc-gateway` test (`-lpthread`), `nc-ledgerd` test and main (`-lpthread`), `nc-telemetryd` test (`-lm`).
+Compile and run against `nomancry` `v0.0.41` `runtime/` headers with `-std=c99 -O2 -Wall -Wextra -Werror`. Link flags: `nc-gateway` test (`-lpthread`), `nc-ledgerd` test and main (`-lpthread`), `nc-telemetryd` test (`-lm`).
